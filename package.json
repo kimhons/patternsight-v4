@@ -1,0 +1,42 @@
+{
+  "name": "patternsight-v4",
+  "version": "4.0.0",
+  "description": "PatternSight v4.0 - Advanced Lottery Pattern Analysis Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "features/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:web\" \"pnpm run dev:dashboard\"",
+    "dev:web": "cd apps/web/patternsight-web && pnpm run dev",
+    "dev:dashboard": "cd apps/dashboard/patternsight-dashboard && pnpm run dev",
+    "build": "pnpm run build:packages && pnpm run build:apps",
+    "build:packages": "pnpm run build:ui && pnpm run build:auth",
+    "build:ui": "cd packages/ui && pnpm run build",
+    "build:auth": "cd packages/auth && pnpm run build",
+    "build:apps": "pnpm run build:web && pnpm run build:dashboard",
+    "build:web": "cd apps/web/patternsight-web && pnpm run build",
+    "build:dashboard": "cd apps/dashboard/patternsight-dashboard && pnpm run build",
+    "test": "pnpm run test:unit && pnpm run test:integration",
+    "test:unit": "cd tests/unit && pnpm run test",
+    "test:integration": "cd tests/integration && pnpm run test",
+    "test:e2e": "cd tests/e2e && pnpm run test",
+    "lint": "pnpm run lint:web && pnpm run lint:dashboard",
+    "lint:web": "cd apps/web/patternsight-web && pnpm run lint",
+    "lint:dashboard": "cd apps/dashboard/patternsight-dashboard && pnpm run lint",
+    "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules features/*/node_modules",
+    "setup": "pnpm install && pnpm run build:packages"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "turbo": "^1.10.16"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0"
+}
+

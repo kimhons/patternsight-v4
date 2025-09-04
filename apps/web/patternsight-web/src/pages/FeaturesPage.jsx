@@ -1,0 +1,1 @@
+export default function FeaturesPage() { return <div className="py-20 px-4"><div className="container mx-auto text-center"><h1 className="text-5xl font-bold text-white mb-6">FeaturesPage</h1><p className="text-xl text-gray-300">Coming soon...</p></div></div>; }
